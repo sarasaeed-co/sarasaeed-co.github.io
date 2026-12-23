@@ -167,7 +167,7 @@ paint();
 
 
 let msg='';
-const KEY='';
+const KEY='ec4e6b92-3dda-4191-be3b-61fd0c058968';
 $('lead').onsubmit=async e=>{e.preventDefault();const F=e.currentTarget,B=F.querySelector('.btn');const v=i=>$(i).value.trim();
 msg=`Hi Sara, I'd like a free email audit.\n\nStore: ${v('f-store')}\nEmail: ${v('f-email')}${v('f-phone')?'\nPhone: '+v('f-phone'):''}`;
 B.disabled=true;B.textContent='Sending...';let ok=false;if(KEY)try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:AbortSignal.timeout?.(8000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,...Object.fromEntries(new FormData(F))})});ok=q.ok&&(await q.json()).success===true}catch{}B.disabled=false;B.textContent='Get my free audit';if(ok){F.reset();$('sent').hidden=false;$('next').hidden=true;return}$('next').hidden=false;const a=document.createElement('a');a.href='mailto:sarasaeed.emailmarketing@gmail.com?subject='+encodeURIComponent('Free email audit')+'&body='+encodeURIComponent(msg);a.click()};
